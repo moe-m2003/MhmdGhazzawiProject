@@ -1,0 +1,127 @@
+### API Testing for ElecTrack Backend
+
+### Base URL
+@baseUrl = http://localhost:5000
+
+### Variables
+@authToken = 
+
+### Root endpoint
+GET {{baseUrl}}
+
+### USER ROUTES ###
+
+### Register a new user
+POST {{baseUrl}}/api/users/register
+Content-Type: application/json
+
+{
+  "fullName": "Test User",
+  "email": "test@example.com",
+  "phone": "12345678",
+  "country": "Lebanon",
+  "address": "123 Test Street, Beirut",
+  "password": "Password123!"
+}
+
+### Login user
+# @name login
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "Password123!"
+}
+
+### Save the auth token from the login response
+# @authToken = {{login.response.body.token}}
+
+### Get current user profile
+GET {{baseUrl}}/api/users/me
+Authorization: Bearer {{authToken}}
+
+### Logout user
+GET {{baseUrl}}/api/users/logout
+Authorization: Bearer {{authToken}}
+
+### REPORT ROUTES ###
+
+### Create a new report
+POST {{baseUrl}}/api/reports
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "address": "123 Test Street, Beirut",
+  "urgency": "medium",
+  "message": "My electricity meter is showing unusual readings."
+}
+
+### Get all reports
+GET {{baseUrl}}/api/reports
+Authorization: Bearer {{authToken}}
+
+### Get a specific report
+GET {{baseUrl}}/api/reports/report_id_here
+Authorization: Bearer {{authToken}}
+
+### Update a report
+PUT {{baseUrl}}/api/reports/report_id_here
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "status": "in-progress",
+  "message": "Updated description of the problem"
+}
+
+### Delete a report
+DELETE {{baseUrl}}/api/reports/report_id_here
+Authorization: Bearer {{authToken}}
+
+### CONSUMPTION ROUTES ###
+
+### Create a new consumption reading
+POST {{baseUrl}}/api/consumption
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "meterNumber": "METER123",
+  "readingDate": "2025-04-01T00:00:00.000Z",
+  "readingValue": 1500,
+  "billingPeriod": "April 2025"
+}
+
+### Get all consumption readings
+GET {{baseUrl}}/api/consumption
+Authorization: Bearer {{authToken}}
+
+### Get consumption with pagination and sorting
+GET {{baseUrl}}/api/consumption?page=1&limit=10&sort=-readingDate
+Authorization: Bearer {{authToken}}
+
+### Get a specific consumption reading
+GET {{baseUrl}}/api/consumption/consumption_id_here
+Authorization: Bearer {{authToken}}
+
+### Update a consumption reading
+PUT {{baseUrl}}/api/consumption/consumption_id_here
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "readingValue": 1550,
+  "status": "billed"
+}
+
+### Delete a consumption reading
+DELETE {{baseUrl}}/api/consumption/consumption_id_here
+Authorization: Bearer {{authToken}}
+
+### Get consumption statistics
+GET {{baseUrl}}/api/consumption/stats
+Authorization: Bearer {{authToken}}

@@ -1,0 +1,46 @@
+### Create Admin User
+POST http://localhost:5000/api/users/register
+Content-Type: application/json
+
+{
+    "fullName": "Admin User",
+    "email": "admin@electrackapp.com",
+    "password": "12345678",
+    "phone": "03123456",
+    "country": "Lebanon",
+    "address": "Beirut, Lebanon",
+    "role": "admin"
+}
+
+### Login with Email
+POST http://localhost:5000/api/users/login
+Content-Type: application/json
+
+{
+    "emailOrPhone": "admin@electrackapp.com",
+    "password": "Admin@123"
+}
+
+### Login with Phone
+POST http://localhost:5000/api/users/login
+Content-Type: application/json
+
+{
+    "emailOrPhone": "03123456",
+    "password": "Admin@123"
+}
+
+### Get Admin Profile
+GET http://localhost:5000/api/users/me
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### Update Admin Profile
+PUT http://localhost:5000/api/users/profile
+Authorization: Bearer YOUR_TOKEN_HERE
+Content-Type: application/json
+
+{
+    "fullName": "Admin User",
+    "phone": "03123456",
+    "address": "New Address, Beirut, Lebanon"
+}
